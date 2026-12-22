@@ -1,0 +1,32 @@
+seed: 42
+ingest_version: "v1.0"
+
+paths:
+  raw_sapimouse: "data/raw/sapimouse"
+  raw_bots: "data/raw/bots"
+  raw_web_logs: "data/raw/web_logs"
+  curated_mouse_events: "data/curated/mouse_events"
+  action_features: "data/features/action_features"
+  heatmap_grid: "data/features/heatmap_grid"
+  job_traces: "data/traces/job_traces"
+
+spark:
+  master: "local[2]"
+  driver_memory: "2g"
+  shuffle_partitions: 8
+  compression: "snappy"
+
+etl:
+  sample_frac: 1.0
+  train_ratio: 0.7
+  idle_gap_ms: 5000
+  min_action_len: 10
+  max_action_len: 128
+
+bots:
+  bezier_ratio: 0.5
+
+cluster_capacity:
+  cpu_cores: 2.0
+  ram_mb: 4096.0
+  disk_mb: 2048.0

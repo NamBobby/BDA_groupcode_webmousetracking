@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Website Mouse Tracking by Spark – Demo</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #1f2937; }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin-bottom: 16px; }
+    .controls { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    button { padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 6px; cursor: pointer; background: #fff; font-weight: 600; }
+    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel { border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; background: #f9fafb; }
+    canvas { width: 100%; height: 320px; background: #fff; border: 1px dashed #9ca3af; border-radius: 6px; display: block; cursor: crosshair; }
+    #result { margin-top: 16px; padding: 12px; border-radius: 8px; background: #eef2ff; border: 1px solid #c7d2fe; display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+    th, td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Website Mouse Tracking by Spark (PySpark MLlib + Heatmap)</h1>
+  <p class="sub">Di chuột, nhấn và thả chuột trong khung bên trái (tạo ≥ 1 nét hoàn chỉnh) rồi bấm <b>Phân tích bằng PySpark</b>.</p>
+
+  <div class="controls">
+    <button class="primary" id="btn-analyze">Phân tích bằng PySpark</button>
+    <button id="btn-bot">Giả lập Bot tuyến tính</button>
+    <button id="btn-clear">Xóa &amp; Ghi lại</button>
+    <span id="counter">Events: 0</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <b>Vùng ghi nhận chuột (JS Logger)</b>
+      <canvas id="pad" width="440" height="320"></canvas>
+    </div>
+    <div class="panel">
+      <b>Heatmap 50×50 (tính trên Spark)</b>
+      <canvas id="heatmap" width="440" height="320"></canvas>
+    </div>
+  </div>
+
+  <div id="result"></div>
+
+  <script src="/static/mouse_logger.js"></script>
+</body>
+</html>
